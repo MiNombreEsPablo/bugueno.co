@@ -20,4 +20,4 @@ There is no build system, package manager, or test suite. It's plain static HTML
 - `robots.txt` — allow-all.
 - `CNAME` — custom domain (`bugueno.co`) for GitHub Pages.
 
-To add or change a link, edit the `.links-container` block in `index.html` directly (icon class + href); there is no templating.
+To add or change a link, edit the `.links-container` block in `index.html` directly (icon `<use>` + href); there is no templating.
