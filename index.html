@@ -11,10 +11,10 @@
     <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
     <meta name="theme-color" content="#f6f3fb" media="(prefers-color-scheme: light)">
     <title>Pablo Bugueño · Product Owner</title>
-    <meta name="description" content="Pablo Bugueño, Product Owner and Industrial Engineer based in Hamburg. Find me on LinkedIn, GitHub, YouTube and Instagram.">
+    <meta name="description" content="Pablo Bugueño, Product Owner based in Hamburg, Germany. Find me on LinkedIn, GitHub, YouTube and Instagram.">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Pablo Bugueño · Product Owner">
-    <meta property="og:description" content="Product Owner and Industrial Engineer based in Hamburg. LinkedIn, GitHub, YouTube and Instagram.">
+    <meta property="og:description" content="Product Owner based in Hamburg, Germany. LinkedIn, GitHub, YouTube and Instagram.">
     <meta property="og:url" content="https://bugueno.co/">
     <meta property="og:image" content="https://bugueno.co/img/avatar.png">
     <meta name="twitter:card" content="summary">
@@ -313,7 +313,7 @@
             </div>
 
             <div class="profile">
-                <img src="img/avatar.webp" class="avatar" alt="Pablo Bugueño" width="150" height="150">
+                <img src="img/avatar.webp" class="avatar" alt="Illustrated portrait of Pablo" width="150" height="150">
                 <h1><span class="name">Pablo Bugueño</span></h1>
                 <p class="tagline" data-i18n="tagline">Product Owner · Hamburg, Germany</p>
             </div>
@@ -323,11 +323,11 @@
                 <li><a href="https://github.com/MiNombreEsPablo" class="btn link"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg> GitHub</a></li>
             </ul>
 
-            <p class="section-label" id="also-label" data-i18n="also">Also</p>
+            <p class="section-label" id="also-label" data-i18n="also">Elsewhere</p>
             <ul class="links-container secondary-links" aria-labelledby="also-label">
                 <li><a href="https://www.youtube.com/channel/UCgjoTmul0bm3FWMLywGyc_Q" class="btn link secondary"><svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg> YouTube</a></li>
                 <li><a href="https://www.instagram.com/minombreespablo/" class="btn link secondary"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> Instagram</a></li>
-                <li><a href="https://ko-fi.com/minombreespablo" class="btn link secondary"><svg class="icon" aria-hidden="true"><use href="#i-hand-holding-dollar" /></svg> Ko-fi</a></li>
+                <li><a href="https://ko-fi.com/minombreespablo" class="btn link secondary"><svg class="icon" aria-hidden="true"><use href="#i-hand-holding-dollar" /></svg> <span data-i18n="kofi">Support me on Ko-fi</span></a></li>
             </ul>
         </main>
 
@@ -341,14 +341,18 @@
         const translations = {
             es: {
                 tagline: 'Product Owner · Hamburgo, Alemania',
-                also: 'También',
+                also: 'En otros sitios',
+                kofi: 'Apóyame en Ko-fi',
+                avatarAlt: 'Retrato ilustrado de Pablo',
                 langLabel: 'Cambiar idioma',
                 toLight: 'Cambiar a tema claro',
                 toDark: 'Cambiar a tema oscuro',
             },
             en: {
                 tagline: 'Product Owner · Hamburg, Germany',
-                also: 'Also',
+                also: 'Elsewhere',
+                kofi: 'Support me on Ko-fi',
+                avatarAlt: 'Illustrated portrait of Pablo',
                 langLabel: 'Change language',
                 toLight: 'Switch to light theme',
                 toDark: 'Switch to dark theme',
@@ -366,6 +370,7 @@
             document.querySelectorAll('[data-i18n]').forEach((el) => {
                 el.textContent = translations[lang][el.dataset.i18n];
             });
+            document.querySelector('.avatar').alt = translations[lang].avatarAlt;
             document.documentElement.lang = lang;
             const langBtn = document.getElementById('lang-toggle');
             const target = lang === 'es' ? 'en' : 'es';
