@@ -5,8 +5,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="stylesheet" href="css/w3.css">
-    <link rel="stylesheet" href="css/w3-theme.css">
     <link rel="icon" type="image/png" href="favicon.png">
     <title>Links MiNombreEsPablo</title>
     <meta name="description" content="Pablo Bugueño (MiNombreEsPablo): YouTube, Instagram, Twitch, X and Ko-fi links.">
@@ -24,6 +22,23 @@
         } catch (e) { }
     </script>
     <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            font-family: Verdana, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        html {
+            overflow-x: hidden;
+        }
+
         :root {
             --bg: #0e0e10;
             --text: #ffffff;
@@ -55,6 +70,7 @@
         }
 
         body {
+            margin: 0;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -79,6 +95,7 @@
         }
 
         .avatar {
+            margin: 16px;
             border-radius: 50%;
             box-shadow: 0 0 0 3px rgba(103, 58, 183, 0.3);
         }
@@ -105,29 +122,53 @@
             width: 80%;
         }
 
-        .link {
+        .btn.link {
             padding: 14px 20px;
+            border-radius: 16px;
         }
 
-        .lang-toggle,
-        .theme-toggle {
+        .name {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: bolder;
+            color: #fff;
+            background-color: #673ab7;
+        }
+
+        .btn.lang-toggle,
+        .btn.theme-toggle {
             padding: 4px 12px;
             font-size: 12px;
         }
 
-        .w3-theme-l1 {
-            background-color: #673ab7 !important;
+        .btn {
+            display: inline-block;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            vertical-align: middle;
+            overflow: hidden;
+            text-decoration: none;
+            text-align: center;
+            white-space: nowrap;
+            cursor: pointer;
+            user-select: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: inherit;
+            line-height: inherit;
+            background-color: #673ab7;
             transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
         }
 
-        .w3-theme-l1:hover {
-            background-color: #7d4fc4 !important;
+        .btn:hover {
+            background-color: #7d4fc4;
             box-shadow: 0 6px 16px rgba(103, 58, 183, 0.35);
             transform: translateY(-1px);
         }
 
-        .w3-theme-l1:active {
-            background-color: #562f96 !important;
+        .btn:active {
+            background-color: #562f96;
             transform: translateY(0);
             box-shadow: none;
         }
@@ -143,6 +184,7 @@
             justify-content: center;
             gap: 6px;
             font-weight: bolder;
+            padding: 8px 16px;
         }
 
         .bottom span {
@@ -185,40 +227,40 @@
 
         <div class="top-bar">
             <button id="theme-toggle" type="button" aria-label="Toggle light/dark theme"
-                class="theme-toggle w3-button w3-round w3-theme-l1 w3-border"><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg></button>
+                class="theme-toggle btn"><svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg></button>
             <button id="lang-toggle" type="button" aria-label="Change language"
-                class="lang-toggle w3-button w3-round w3-theme-l1 w3-border">EN</button>
+                class="lang-toggle btn">EN</button>
         </div>
 
         <!-- Image and name container. Change to your pictue here. -->
         <div class="profile">
-            <img src="img/avatar.png"
-                class="w3-margin avatar" alt="Pablo Bugueño" width="150" height="150">
-            <p><span class="name w3-padding w3-deep-purple w3-round" style="font-weight: bolder;"
+            <img src="img/avatar.webp"
+                class="avatar" alt="Pablo Bugueño" width="150" height="150">
+            <p><span class="name"
                     data-i18n="greeting">Hola, mi nombre es Pablo</span></p>
             <p class="tagline" data-i18n="tagline">y esta es mi página</p>
         </div>
         <!-- Links section 1. Replace the # inside of the "" with your links. -->
         <div class="links-container">
             <a href="https://www.youtube.com/channel/UCgjoTmul0bm3FWMLywGyc_Q"
-                class="w3-button w3-round-xlarge w3-theme-l1 w3-border link" target="_blank" rel="noopener noreferrer">
+                class="btn link" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-youtube" /></svg> YouTube
             </a>
             <a href="https://www.instagram.com/minombreespablo/"
-                class="w3-button w3-round-xlarge w3-theme-l1 w3-border link" target="_blank" rel="noopener noreferrer">
+                class="btn link" target="_blank" rel="noopener noreferrer">
                 <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> Instagram
             </a>
             <a href="https://ko-fi.com/minombreespablo"
-                class="w3-button w3-round-xlarge w3-theme-l1 w3-border link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-hand-holding-dollar" /></svg> Ko-fi</a>
-            <a href="https://www.twitch.tv/minombreespablo" class="w3-button w3-round-xlarge w3-theme-l1 w3-border link"
+                class="btn link" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-hand-holding-dollar" /></svg> Ko-fi</a>
+            <a href="https://www.twitch.tv/minombreespablo" class="btn link"
                 target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-twitch" /></svg> Twitch</a>
-            <a href="https://x.com/MiNombreEsPablo" class="w3-button w3-round-xlarge w3-theme-l1 w3-border link"
+            <a href="https://x.com/MiNombreEsPablo" class="btn link"
                 target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-x-twitter" /></svg> X</a>
 
         </div>
 
         <!-- Bottom section 3 -->
-        <div class="bottom margin-top-2 w3-padding w3-round">
+        <div class="bottom margin-top-2">
             <span>© <span id="year">2026</span> - Pablo Bugueño</span>
             <svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
         </div>
