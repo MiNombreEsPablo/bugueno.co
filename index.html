@@ -123,10 +123,13 @@
         }
 
         .tagline {
-            font-weight: bolder;
+            margin: 0;
+            opacity: 0.8;
         }
 
         .top-bar {
+            width: 80%;
+            margin: 0 auto;
             display: flex;
             justify-content: flex-end;
             gap: 8px;
@@ -155,9 +158,10 @@
         }
 
         .profile h1 {
-            margin: 15px 0;
-            font-size: inherit;
-            font-weight: normal;
+            margin: 12px 0 4px;
+            font-size: 28px;
+            line-height: 1.2;
+            font-weight: bold;
         }
 
         .btn.link {
@@ -191,15 +195,6 @@
 
         .secondary-links {
             margin-top: 16px;
-        }
-
-        .name {
-            display: inline-block;
-            padding: 8px 16px;
-            border-radius: 4px;
-            font-weight: bolder;
-            color: #fff;
-            background-color: #673ab7;
         }
 
         .btn.lang-toggle,
@@ -250,13 +245,19 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-wrap: wrap;
             gap: 6px;
             font-weight: bolder;
             padding: 8px 16px;
         }
 
-        .bottom span {
+        .bottom span,
+        .bottom a {
             color: var(--accent);
+        }
+
+        .bottom a {
+            font-weight: normal;
         }
 
         .icon {
@@ -314,7 +315,7 @@
 
             <div class="profile">
                 <img src="img/avatar.webp" class="avatar" alt="Illustrated portrait of Pablo" width="150" height="150">
-                <h1><span class="name">Pablo Bugueño</span></h1>
+                <h1>Pablo Bugueño</h1>
                 <p class="tagline" data-i18n="tagline">Product Owner · Hamburg, Germany</p>
             </div>
 
@@ -332,8 +333,11 @@
         </main>
 
         <footer class="bottom margin-top-2">
-            <span>© <span id="year">2026</span> - Pablo Bugueño</span>
+            <span data-i18n="madeWith">Made with</span>
             <svg class="icon" aria-hidden="true"><use href="#i-heart" /></svg>
+            <span data-i18n="inHamburg">in Hamburg</span>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/MiNombreEsPablo/bugueno.co" data-i18n="source">View source</a>
         </footer>
 
     </div>
@@ -342,6 +346,9 @@
             es: {
                 tagline: 'Product Owner · Hamburgo, Alemania',
                 also: 'En otros sitios',
+                madeWith: 'Hecho con',
+                inHamburg: 'en Hamburgo',
+                source: 'Ver código',
                 kofi: 'Apóyame en Ko-fi',
                 avatarAlt: 'Retrato ilustrado de Pablo',
                 langLabel: 'Cambiar idioma',
@@ -351,6 +358,9 @@
             en: {
                 tagline: 'Product Owner · Hamburg, Germany',
                 also: 'Elsewhere',
+                madeWith: 'Made with',
+                inHamburg: 'in Hamburg',
+                source: 'View source',
                 kofi: 'Support me on Ko-fi',
                 avatarAlt: 'Illustrated portrait of Pablo',
                 langLabel: 'Change language',
@@ -419,7 +429,6 @@
         }
 
         applyTheme(detectTheme());
-        document.getElementById('year').textContent = new Date().getFullYear();
     </script>
 </body>
 
