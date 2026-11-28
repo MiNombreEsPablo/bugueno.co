@@ -17,7 +17,7 @@ There is no build system, package manager, or test suite. It's plain static HTML
 
 - `index.html` — the entire page: profile image/name header, two `.links-container` groups (professional: LinkedIn, GitHub; secondary "Also": YouTube, Instagram, Ko-fi), and a footer. All CSS (base reset, `.btn` button styles, theme variables) lives in the `<style>` block; icons are an inline SVG `<symbol>` sprite at the top of `<body>` (use `<svg class="icon"><use href="#i-name"/></svg>`). A small script in `<head>` applies the saved theme before first paint; the script at the bottom handles ES/EN and light/dark toggles.
 - `img/` — self-hosted avatar (`avatar.webp` for the page, `avatar.png` for the Open Graph image).
-- `robots.txt` — allow-all.
+- `robots.txt` — allow-all. `404.html` — custom not-found page. `apple-touch-icon.png` — 180px home-screen icon.
 - `CNAME` — custom domain (`bugueno.co`) for GitHub Pages.
 
 To add or change a link, edit the `.links-container` block in `index.html` directly (icon `<use>` + href); there is no templating.
