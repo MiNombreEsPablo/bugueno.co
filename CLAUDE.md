@@ -15,9 +15,9 @@ There is no build system, package manager, or test suite. It's plain static HTML
 
 ## Architecture
 
-- `index.html` — the entire page: profile image/name header, two `.links-container` groups (professional: LinkedIn, GitHub; secondary "Also": YouTube, Instagram, Ko-fi), and a footer. All CSS (base reset, `.btn` button styles, theme variables) lives in the `<style>` block; icons are an inline SVG `<symbol>` sprite at the top of `<body>` (use `<svg class="icon"><use href="#i-name"/></svg>`). A small script in `<head>` applies the saved theme before first paint; the script at the bottom handles ES/EN and light/dark toggles.
+- `index.html` — the entire page: profile image/name header, two `ul.links-container` groups (professional: LinkedIn, GitHub; secondary "Elsewhere", i18n key `also`: YouTube, Instagram, Ko-fi), and a footer. All CSS (base reset, `.btn` button styles, theme variables) lives in the `<style>` block; icons are an inline SVG `<symbol>` sprite at the top of `<body>` (use `<svg class="icon"><use href="#i-name"/></svg>`). A small script in `<head>` applies the saved theme and language before first paint; the script at the bottom handles ES/EN and light/dark toggles.
 - `img/` — self-hosted avatar (`avatar.webp` for the page, `avatar.png` for the Open Graph image).
-- `robots.txt` — allow-all. `404.html` — custom not-found page. `apple-touch-icon.png` — 180px home-screen icon.
+- `robots.txt` — allow-all, points to `sitemap.xml`. `favicon.png` — 64px tab icon. `404.html` — custom not-found page. `apple-touch-icon.png` — 180px home-screen icon.
 - `CNAME` — custom domain (`bugueno.co`) for GitHub Pages.
 
-To add or change a link, edit the `.links-container` block in `index.html` directly (icon `<use>` + href); there is no templating.
+To add or change a link, edit the `ul.links-container` block in `index.html` directly (icon `<use>` + href); there is no templating.

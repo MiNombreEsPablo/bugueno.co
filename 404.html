@@ -6,8 +6,24 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
     <title>Page not found · Pablo Bugueño</title>
+    <script>
+        // Match the main page's saved theme and language.
+        try {
+            var d = document.documentElement, t = localStorage.getItem('theme'), l = localStorage.getItem('lang');
+            if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+            if (l !== 'es' && l !== 'en') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+            if (l === 'es') {
+                d.lang = 'es';
+                document.addEventListener('DOMContentLoaded', function () {
+                    document.title = 'Página no encontrada · Pablo Bugueño';
+                    document.getElementById('msg').textContent = 'Esta página no existe.';
+                    document.getElementById('home').textContent = 'Ir a bugueno.co';
+                });
+            }
+        } catch (e) { }
+    </script>
     <style>
         :root {
             --bg: #0e0e10;
@@ -38,6 +54,20 @@
             color: var(--text);
         }
 
+        html[data-theme="dark"] {
+            --bg: #0e0e10;
+            --text: #ffffff;
+            --accent: #b39ddb;
+            color-scheme: dark;
+        }
+
+        html[data-theme="light"] {
+            --bg: #f6f3fb;
+            --text: #17151c;
+            --accent: #673ab7;
+            color-scheme: light;
+        }
+
         a {
             color: var(--accent);
             font-weight: bold;
@@ -48,8 +78,8 @@
 <body>
     <main>
         <h1>404</h1>
-        <p>This page doesn't exist.</p>
-        <p><a href="/">Go to bugueno.co</a></p>
+        <p id="msg">This page doesn't exist.</p>
+        <p><a id="home" href="/">Go to bugueno.co</a></p>
     </main>
 </body>
 

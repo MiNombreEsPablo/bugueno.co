@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="canonical" href="https://bugueno.co/">
     <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
@@ -17,6 +17,9 @@
     <meta property="og:description" content="Product Owner based in Hamburg, Germany. LinkedIn, GitHub, YouTube and Instagram.">
     <meta property="og:url" content="https://bugueno.co/">
     <meta property="og:image" content="https://bugueno.co/img/avatar.png">
+    <meta property="og:image:width" content="300">
+    <meta property="og:image:height" content="300">
+    <meta property="og:image:alt" content="Illustrated portrait of Pablo">
     <meta name="twitter:card" content="summary">
     <script type="application/ld+json">
     {
@@ -36,10 +39,13 @@
     }
     </script>
     <script>
-        // Apply saved theme before first paint to avoid a flash.
+        // Apply saved theme and language before first paint to avoid a flash.
         try {
             var t = localStorage.getItem('theme');
             if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+            var l = localStorage.getItem('lang');
+            if (l !== 'es' && l !== 'en') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
+            document.documentElement.lang = l;
         } catch (e) { }
     </script>
     <style>
