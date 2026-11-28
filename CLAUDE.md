@@ -15,7 +15,7 @@ There is no build system, package manager, or test suite. It's plain static HTML
 
 ## Architecture
 
-- `index.html` — the entire page: profile image/name header, two `.links-container` groups (professional: LinkedIn, GitHub, Email; secondary "Also": YouTube, Instagram, Ko-fi), and a footer. All CSS (base reset, `.btn` button styles, theme variables) lives in the `<style>` block; icons are an inline SVG `<symbol>` sprite at the top of `<body>` (use `<svg class="icon"><use href="#i-name"/></svg>`). A small script in `<head>` applies the saved theme before first paint; the script at the bottom handles ES/EN and light/dark toggles.
+- `index.html` — the entire page: profile image/name header, two `.links-container` groups (professional: LinkedIn, GitHub; secondary "Also": YouTube, Instagram, Ko-fi), and a footer. All CSS (base reset, `.btn` button styles, theme variables) lives in the `<style>` block; icons are an inline SVG `<symbol>` sprite at the top of `<body>` (use `<svg class="icon"><use href="#i-name"/></svg>`). A small script in `<head>` applies the saved theme before first paint; the script at the bottom handles ES/EN and light/dark toggles.
 - `img/` — self-hosted avatar (`avatar.webp` for the page, `avatar.png` for the Open Graph image).
 - `robots.txt` — allow-all.
 - `CNAME` — custom domain (`bugueno.co`) for GitHub Pages.
