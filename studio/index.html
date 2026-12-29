@@ -4,133 +4,128 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- PLACEHOLDER NAME: "Untitled Studio" is in <title>, og:title, the header, the h1 and the footer. Remove the noindex line when the real name is in. -->
-    <title>Untitled Studio</title>
-    <meta name="robots" content="noindex">
-    <meta name="description" content="Free, open-source apps made for fun by two brothers in Germany and Chile.">
+    <!-- The logo is drawn twice: #i-bug below and img/logo.svg. -->
+    <title>Bug Brothers</title>
+    <meta name="description" content="Free, open-source apps, made for fun by two brothers.">
     <link rel="canonical" href="https://bugueno.co/studio/">
-    <link rel="icon" type="image/png" sizes="64x64" href="../favicon.png">
-    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="apple-touch-icon" href="img/logo-180.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Untitled Studio">
-    <meta property="og:description" content="Free, open-source apps made for fun by two brothers in Germany and Chile.">
+    <meta property="og:title" content="Bug Brothers">
+    <meta property="og:description" content="Free, open-source apps, made for fun by two brothers.">
     <meta property="og:image" content="https://bugueno.co/studio/img/preview.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Dotlab and CHROMA Photos on two phones">
+    <meta property="og:image:alt" content="Bug Brothers, with a blue and orange beetle">
+    <meta name="theme-color" content="#fff4dc">
+    <link rel="preload" href="fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="twitter:card" content="summary_large_image">
     <meta property="og:url" content="https://bugueno.co/studio/">
     <script>
-        // The same saved theme and language as the home page, applied before first paint.
+        // The same saved language as the home page, applied before first paint.
         (function () {
-            var root = document.documentElement, t, l;
-            try { t = localStorage.getItem('theme'); l = localStorage.getItem('lang'); } catch (e) { }
-            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            var l;
+            try { l = localStorage.getItem('lang'); } catch (e) { }
             if (l !== 'es' && l !== 'en') l = (navigator.language || 'en').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-            root.setAttribute('data-theme', t);
-            root.lang = l;
+            document.documentElement.lang = l;
         })();
     </script>
     <style>
-        *, *::before, *::after { box-sizing: border-box; }
-        :root { --bg: #0e0e10; --text: #ffffff; --accent: #b39ddb; color-scheme: dark; }
-        html[data-theme="light"] { --bg: #f6f3fb; --text: #17151c; --accent: #673ab7; color-scheme: light; }
-        body { margin: 0; font: 16px/1.6 Verdana, "DejaVu Sans", sans-serif; background: var(--bg); color: var(--text); overflow-x: clip; }
-        a { color: var(--accent); }
-        a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-        h1, h2, p, ul { margin: 0; }
+        /* Colours come from the logo: cream, ink, blue, orange. One look, with no dark version. */
+        @font-face { font-family: Fredoka; src: url(fonts/fredoka.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+        :root { --cream: #fff4dc; --paper: #fffdf7; --ink: #17353b; --blue: #1f7fd6; --orange: #f0592a; --line: 2.5px solid var(--ink); color-scheme: light; }
+        *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+        html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+        body { margin: 0; font: 17px/1.55 Fredoka, "Arial Rounded MT Bold", Verdana, sans-serif; background: var(--cream); color: var(--ink); overflow-x: clip; }
+        h1, h2, h3, p, ul { margin: 0; }
+        h1, h2, h3 { line-height: 1.08; }
+        h2 { font-size: clamp(32px, 4vw, 38px); }
+        h3 { font-size: clamp(26px, 2.6vw, 30px); }
         img { display: block; max-width: 100%; height: auto; }
-        .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-
-        .icon { flex: none; width: 1.25em; height: 1.25em; fill: currentColor; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 10px 18px; border: 2px solid; border-color: color-mix(in srgb, currentColor 40%, transparent); border-radius: 999px; color: inherit; font-size: 15px; font-weight: bold; line-height: 1.3; text-decoration: none; transition: background-color .15s, transform .15s; }
-        .btn:hover { background: color-mix(in srgb, currentColor 14%, transparent); transform: translateY(-2px); }
-        .btn:active { transform: none; }
         [hidden] { display: none !important; }
+        .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+        .icon { flex: none; width: 1.2em; height: 1.2em; fill: currentColor; }
+        .bug { --l: var(--blue); --r: var(--orange); display: block; flex: none; aspect-ratio: 36 / 33.5; }
 
-        html { scroll-padding-top: 76px; scroll-behavior: smooth; }
-        .top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
-        .top .wrap { display: flex; align-items: center; gap: 8px; min-height: 68px; }
-        .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-right: auto; color: inherit; font-size: 17px; font-weight: bold; text-decoration: none; }
-        .brand .icon { width: 36px; height: 36px; }
-        .top nav { display: flex; gap: 4px; margin-right: 8px; }
-        .top nav a, .top button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: inherit; font: bold 15px/1 Verdana, "DejaVu Sans", sans-serif; text-decoration: none; cursor: pointer; }
-        .top button { width: 44px; padding: 0; background: color-mix(in srgb, var(--accent) 22%, transparent); }
-        .top nav a:hover, .top button:hover { background: color-mix(in srgb, var(--accent) 38%, transparent); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 8px 17px; border: var(--line); border-radius: 14px; background: var(--paper); color: var(--ink); font: 600 16px/1.2 Fredoka, "Arial Rounded MT Bold", Verdana, sans-serif; text-decoration: none; cursor: pointer; transition: transform .15s; }
+        .btn:hover { background: #ffe2a8; transform: translateY(-2px); }
+        .btn:active { transform: none; }
+        .btn.main { background: var(--ink); color: var(--cream); }
+        .btn.main:hover { background: #24505a; }
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-        .intro { padding-block: clamp(12px, 2.5vw, 32px) clamp(28px, 4vw, 48px); }
-        h1 { font-size: clamp(34px, 5.5vw, 56px); line-height: 1.08; }
-        .intro p { margin-top: 12px; max-width: 34em; font-size: 18px; }
+        .top { display: flex; align-items: center; gap: 8px; min-height: 84px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 46px; margin-right: auto; color: inherit; font-size: 20px; font-weight: 700; text-decoration: none; }
+        .brand .bug { width: 44px; }
+        .top nav { display: flex; gap: 8px; }
+        .top nav img { width: 26px; border-radius: 6px; }
 
-        /* each app keeps its own world, in both themes */
-        .app { overflow: hidden; }
-        .app a:focus-visible { outline-color: currentColor; }
-        .app .main:focus-visible { outline-color: var(--ring); }
-        .app .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; min-height: 560px; }
-        .app h2 { font-size: clamp(30px, 4.5vw, 46px); line-height: 1.1; }
-        .text { padding-block: 56px; }
-        .text p { margin-top: 16px; max-width: 32em; }
-        .text .tagline { margin-top: 8px; font-size: 19px; font-weight: bold; line-height: 1.4; }
-        .text .note { font-size: 14px; }
+        .hero { overflow: hidden; border-bottom: var(--line); }
+        .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; min-height: 440px; }
+        h1 { font-size: clamp(56px, 9vw, 116px); font-weight: 700; line-height: .92; }
+        h1 span { display: block; }
+        .hero p { margin-top: 22px; max-width: 22em; font-size: 22px; line-height: 1.45; text-wrap: balance; }
+        .hero .bug { width: 520px; margin: 30px 0 -110px 10px; transform: rotate(-14deg); }
+
+        section { padding-top: 56px; }
+        /* every card, app or person, is the same; an app shows its own colours only in its picture */
+        .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+        .card { overflow: hidden; border: var(--line); border-radius: 26px; background: var(--paper); }
+        .links { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
+
+        .app { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 0; }
+        .text { display: flex; flex-direction: column; padding: 26px 30px 30px; }
+        .text .links { margin-top: auto; padding-top: 24px; }
         .name { display: flex; align-items: center; gap: 16px; }
-        .name img { width: 64px; height: 64px; border-radius: 14px; }
-        .platform { display: inline-block; margin-bottom: 18px; padding: 3px 12px; border: 1px solid; border-radius: 999px; font-size: 14px; }
-        .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding: 0; list-style: none; }
+        .name img { width: 64px; border-radius: 14px; }
+        .name .on, .text .note { font-size: 15px; }
+        .text .tagline { margin-top: 16px; font-size: 20px; font-weight: 600; line-height: 1.3; }
+        .text .tagline ~ p { margin-top: 10px; }
 
-        .art { position: relative; align-self: stretch; min-height: 520px; }
+        .art { position: relative; height: 340px; overflow: hidden; border-bottom: var(--line); }
         .art img { position: absolute; }
-        .phone { width: 270px; border-radius: 26px; border: 7px solid #17181c; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
+        .dotlab .art { background: #9fd4f8; }
+        .chroma .art { background: #2f5f69; }
+        .phone { width: 230px; border: 6px solid #17181c; border-radius: 24px; }
+        .dotlab .phone { right: 9%; top: 36px; }
+        .chroma .phone { left: 9%; top: 36px; }
+        .chroma .phone.back { left: auto; right: 9%; top: 76px; }
+        .label { z-index: 1; width: 210px; border: 5px solid #fff; border-radius: 6px; image-rendering: pixelated; }
+        .label.a { left: 6%; top: 56px; transform: rotate(-7deg); }
+        .label.b { left: 9%; top: 200px; transform: rotate(5deg); }
 
-        .dotlab { --ring: #0b2a63; background: linear-gradient(#e4f5ff, #8fcdf7); color: #0b2a63; }
-        .dotlab .main, .dotlab .main:hover { background: linear-gradient(#fff2c6, #ffd27a 48%, #ff9d1e 50%, #ffc65c); border: 2px solid #c26a00; color: #5a2a00; }
-        .dotlab .phone { right: 30px; top: 56px; }
-        .label { width: 262px; border: 5px solid #fff; border-radius: 8px; box-shadow: 0 10px 24px rgba(11, 42, 99, .35); image-rendering: pixelated; }
-        .label.a { left: 0; top: 118px; transform: rotate(-7deg); z-index: 1; }
-        .label.b { left: 22px; top: 318px; transform: rotate(5deg); z-index: 1; }
+        .person { display: flex; align-items: center; gap: 24px; padding: 24px 30px; }
+        .person .bug { width: 104px; }
+        .person .links { margin-top: 14px; }
+        .orange { --l: var(--orange); }
+        .blue { --r: var(--blue); }
 
-        .chroma { --ring: #fff; background: #234a52; color: #fff; }
-        .chroma .art { order: -1; }
-        .chroma .main, .chroma .main:hover { background: #d4ff6e; border-color: #d4ff6e; color: #14180a; }
-        .chroma .phone { left: 0; top: 56px; z-index: 1; }
-        .chroma .phone.back { left: min(190px, 100% - 270px); top: 96px; } /* never past its column, onto the text */
-        .chroma .wrap { min-height: 640px; }
-        .chroma::after { content: ""; display: block; height: 26px; background: linear-gradient(#e27145 0 33%, #ecb65c 33% 67%, #b8cac5 67%); }
+        footer { margin-top: 64px; background: #1b6fbe; color: #fff; }
+        footer a:focus-visible { outline-color: #fff; }
+        .hello { padding-block: 52px; }
+        .hello p { margin-block: 10px 22px; }
+        .base { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 20px 28px; border-top: 2px solid rgba(255, 255, 255, .35); }
+        .base .bug { padding: 4px; border-radius: 11px; background: var(--cream); }
 
-        .about { padding-block: 56px; }
-        .about h2 { font-size: 30px; line-height: 1.2; }
-        .about ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; margin-top: 22px; padding: 0; list-style: none; }
-        .person { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 24px; border-radius: 22px; }
-        .person h3 { margin: 0; font-size: 22px; line-height: 1.3; }
-        .person.p { background: #bfe3fb; color: #0b2a63; }
-        .person.a { background: #234a52; color: #fff; }
-        .person .btn:focus-visible, footer a:focus-visible { outline-color: currentColor; }
-
-        .legal { padding-block: 40px 0; }
-        .legal h2 { font-size: 20px; }
-        footer { background: #673ab7; color: #fff; }
-        .hello { padding-block: 56px 48px; }
-        .hello h2 { font-size: clamp(32px, 5vw, 48px); line-height: 1.1; }
-        .hello p { margin-block: 12px 24px; font-size: 18px; }
-        .hello .main, .hello .main:hover { min-height: 54px; padding-inline: 26px; background: #fff; border-color: #fff; color: #4a2590; font-size: 17px; }
-        footer .main:focus-visible { outline-color: #fff; }
-        .base { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-block: 22px 30px; border-top: 1px solid rgba(255, 255, 255, .3); }
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } .btn:hover { transform: none; } }
-        @media (max-width: 640px) { .top nav { display: none; } .base .brand { width: 100%; } }
-
-        @media (max-width: 760px) {
-            .app .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
-            .text { padding-block: 32px 44px; }
-            .app .art { order: -1; margin-top: 24px; } /* the picture first: it belongs on a phone's first screen */
-            .chroma .wrap { min-height: 0; }
-            .dotlab .art { height: 420px; }
-            .art { width: 100%; max-width: 430px; min-height: 0; height: 464px; margin-inline: auto; }
-            .art .phone { width: 220px; }
-            .dotlab .phone { right: 0; top: 12px; }
-            .label { width: 190px; }
-            .label.a { top: 60px; }
-            .label.b { left: 8px; top: 214px; }
-            .chroma .phone { top: 12px; }
-            .chroma .phone.back { left: auto; right: 0; top: 56px; }
+        @media (max-width: 1000px) {
+            .text { padding: 22px; }
+            .art { height: 300px; }
+            .phone { width: 190px; }
+            .label { width: 165px; }
+            .label.b { top: 172px; }
+            .hero .wrap { min-height: 380px; }
+            .hero .bug { width: 420px; }
+            .person { padding: 20px; gap: 18px; }
+            .person .bug { width: 76px; }
+        }
+        @media (max-width: 700px) {
+            .top nav { display: none; }
+            .cards { grid-template-columns: minmax(0, 1fr); }
+            .hero .wrap { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-top: 14px; }
+            .hero p { margin-top: 14px; font-size: 19px; }
+            .hero .bug { width: min(330px, 92%); margin: 14px auto -70px; }
+            .base .brand { width: 100%; }
         }
     </style>
 </head>
@@ -138,100 +133,111 @@
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
         <symbol id="i-github" viewBox="0 0 496 512"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol>
-        <symbol id="i-moon" viewBox="0 0 384 512"><path d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4c5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6c-96.9 0-175.5-78.8-175.5-176c0-65.8 36-123.1 89.3-153.3c6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z"/></symbol>
-        <symbol id="i-sun" viewBox="0 0 512 512"><path d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391 371.1 498.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121 140.9 13.1c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6zM160 256a96 96 0 1 1 192 0 96 96 0 1 1 -192 0zm224 0a128 128 0 1 0 -256 0 128 128 0 1 0 256 0z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 448 512"><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol>
         <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.5L20.5 7"/></g></symbol>
         <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3 7.9-7.5 9.5-4.5-1.6-7.5-5-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></g></symbol>
         <symbol id="i-open" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
         <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></g></symbol>
-        <symbol id="i-studio" viewBox="0 0 40 40"><rect x="2" y="2" width="25" height="25" rx="8" fill="#3db2f5"/><rect x="13" y="13" width="25" height="25" rx="8" fill="#d4ff6e"/><path d="M13 21a8 8 0 0 1 8-8h6v6a8 8 0 0 1-8 8h-6z" fill="#234a52"/></symbol>
+        <symbol id="i-bug" viewBox="2 2.5 36 33.5"><g transform="translate(20 8) scale(1.14)"><g transform="scale(-1 1)"><g fill="none" stroke="var(--l)"><path d="M3 .8Q3.3-3 6.6-3.7" stroke-width="2.2" stroke-linecap="round"/><path d="M9.32 11.71L11.57 9.96M10.65 15.57L13.5 15.57M9.32 19.44L11.57 21.19" stroke-width="2.7" stroke-linecap="round"/><path d="M-0.1 1.15H3.57a4.08 4.08 0 0 1 0 8.15H-0.1M3.57 9.3H4.38a6.27 6.27 0 0 1 0 12.55H-0.1" stroke-width="3.1"/></g><path d="M-0.1-.4H1.55V23.400H-0.1Z" fill="var(--l)"/></g><g fill="none" stroke="var(--r)"><path d="M3 .8Q3.3-3 6.6-3.7" stroke-width="2.2" stroke-linecap="round"/><path d="M9.32 11.71L11.57 9.96M10.65 15.57L13.5 15.57M9.32 19.44L11.57 21.19" stroke-width="2.7" stroke-linecap="round"/><path d="M0 1.15H3.57a4.08 4.08 0 0 1 0 8.15H0M3.57 9.3H4.38a6.27 6.27 0 0 1 0 12.55H0" stroke-width="3.1"/></g><path d="M0-.4H1.55V23.400H0Z" fill="var(--r)"/><path d="M0 1.150V21.850" stroke="#17353b" stroke-width="3.1" stroke-linecap="round"/></g></symbol>
     </svg>
-    <header class="top" id="top">
-        <div class="wrap">
-            <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-studio" /></svg><span>Untitled Studio</span></a>
-            <nav aria-label="Apps">
-                <a href="#dotlab">Dotlab</a>
-                <a href="#chroma">CHROMA</a>
-                <a href="#contact" data-es="Contacto">Contact</a>
-            </nav>
-            <button id="lang" type="button"></button>
-            <button id="theme" type="button"></button>
-        </div>
+    <header class="wrap top" id="top">
+        <a class="brand" href="#top"><svg class="bug" aria-hidden="true"><use href="#i-bug" /></svg><span>Bug Brothers</span></a>
+        <nav aria-label="Sections">
+            <a class="btn" href="#dotlab"><img src="img/dotlab-icon.webp" width="128" height="128" alt=""><span>Dotlab</span></a>
+            <a class="btn" href="#chroma"><img src="img/chroma-icon.webp" width="128" height="128" alt=""><span>CHROMA</span></a>
+            <a class="btn" href="#contact"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span data-es="Contacto">Contact</span></a>
+        </nav>
+        <button class="btn" id="lang" type="button"></button>
     </header>
 
     <main>
-        <div class="wrap intro">
-            <h1>Untitled Studio</h1>
-            <p data-es="Apps gratis y de código abierto, hechas por diversión por dos hermanos.">Free, open-source apps, made for fun by two brothers.</p>
+        <div class="hero">
+            <div class="wrap">
+                <div>
+                    <h1><span>Bug </span><span>Brothers</span></h1>
+                    <p data-es="Apps gratis y de código abierto, hechas por diversión por dos hermanos.">Free, open-source apps, made for fun by two brothers.</p>
+                </div>
+                <svg class="bug" aria-hidden="true"><use href="#i-bug" /></svg>
+            </div>
         </div>
 
-        <section class="app dotlab" id="dotlab">
-            <div class="wrap">
-                <div class="text">
-                    <span class="platform" data-es="Web y Android, en inglés">Web and Android</span>
-                    <div class="name">
-                        <img src="img/dotlab-icon.webp" width="128" height="128" alt="">
-                        <h2>Dotlab</h2>
+        <section class="wrap apps">
+            <h2 data-es="Nuestras apps">Our apps</h2>
+            <div class="cards">
+                <article class="card app dotlab" id="dotlab">
+                    <div class="art">
+                        <img class="label a" src="img/label-jam.webp" width="384" height="224" alt="Label that says Plum Jam" data-es-alt="Etiqueta que dice Plum Jam">
+                        <img class="label b" src="img/label-wifi.webp" width="384" height="224" alt="Label with a QR code for guest Wi-Fi" data-es-alt="Etiqueta con un código QR para el Wi-Fi de invitados">
+                        <img fetchpriority="high" class="phone" src="img/dotlab-phone.webp" width="540" height="960" alt="Dotlab on a phone, editing a mixtape label" data-es-alt="Dotlab en un teléfono, editando una etiqueta de mixtape">
                     </div>
-                    <p class="tagline" data-es="Etiquetas Y2K para impresoras térmicas baratas.">Y2K labels for cheap thermal printers.</p>
-                    <p data-es="Combina texto, fotos, códigos QR, stickers y dibujos, y mira cada punto antes de imprimir.">Mix text, photos, QR codes, stickers and doodles, and see every dot before it prints.</p>
-                    <p class="note" data-es="Imprime en la ORGBRO T003. Sin impresora, puedes guardar tus etiquetas como imagen.">Prints on the ORGBRO T003. Without one, you can save labels as images.</p>
-                    <ul class="links">
-                        <li><a class="btn main" href="https://dotlab.bugueno.co/"><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg><span data-es="Abrir Dotlab">Open Dotlab</span></a></li>
-                        <li><a class="btn" href="https://github.com/MiNombreEsPablo/dotlab"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-es="Código">Source</span></a></li>
-                        <li><a class="btn" href="https://dotlab.bugueno.co/privacy.html"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span data-es="Privacidad">Privacy</span></a></li>
-                    </ul>
-                </div>
-                <div class="art">
-                    <img class="label a" src="img/label-jam.webp" width="384" height="224" alt="Label that says Plum Jam" data-es-alt="Etiqueta que dice Plum Jam">
-                    <img class="label b" src="img/label-wifi.webp" width="384" height="224" alt="Label with a QR code for guest Wi-Fi" data-es-alt="Etiqueta con un código QR para el Wi-Fi de invitados">
-                    <img fetchpriority="high" class="phone" src="img/dotlab-phone.webp" width="540" height="960" alt="Dotlab on a phone, editing a mixtape label" data-es-alt="Dotlab en un teléfono, editando una etiqueta de mixtape">
-                </div>
-            </div>
-        </section>
-
-        <section class="app chroma" id="chroma">
-            <div class="wrap">
-                <div class="text">
-                    <span class="platform" data-es="Android">Android, in Spanish</span>
-                    <div class="name">
-                        <img loading="lazy" src="img/chroma-icon.webp" width="128" height="128" alt="">
-                        <h2>CHROMA Photos</h2>
+                    <div class="text">
+                        <div class="name">
+                            <img src="img/dotlab-icon.webp" width="128" height="128" alt="">
+                            <div>
+                                <h3>Dotlab</h3>
+                                <p class="on" data-es="Web y Android, en inglés">Web and Android</p>
+                            </div>
+                        </div>
+                        <p class="tagline" data-es="Etiquetas Y2K para impresoras térmicas baratas.">Y2K labels for cheap thermal printers.</p>
+                        <p data-es="Combina texto, fotos, códigos QR, stickers y dibujos, y mira cada punto antes de imprimir.">Mix text, photos, QR codes, stickers and doodles, and see every dot before it prints.</p>
+                        <p class="note" data-es="Imprime en la ORGBRO T003. Sin impresora, puedes guardar tus etiquetas como imagen.">Prints on the ORGBRO T003. Without one, you can save labels as images.</p>
+                        <ul class="links">
+                            <li><a class="btn main" href="https://dotlab.bugueno.co/"><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg><span data-es="Abrir Dotlab">Open Dotlab</span></a></li>
+                            <li><a class="btn" href="https://github.com/MiNombreEsPablo/dotlab"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-es="Código">Source</span></a></li>
+                            <li><a class="btn" href="https://dotlab.bugueno.co/privacy.html"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span data-es="Privacidad">Privacy</span></a></li>
+                        </ul>
                     </div>
-                    <p class="tagline" data-es="Carruseles de fotos que fluyen de una página a otra.">Photo carousels that flow from page to page.</p>
-                    <p data-es="Recibe una composición completa con tus fotos o diseña cada página con collages, tiras de película y filtros.">Get a finished layout from your photos, or design each page yourself with collages, film strips and filters.</p>
-                    <p class="note" data-es="Para Android 8 o posterior. Funciona sin acceso a Internet: tus fotos se quedan en tu teléfono.">For Android 8 or later. It has no internet access, so your photos stay on your phone.</p>
-                    <ul class="links">
-                        <li><a class="btn main" href="https://github.com/abugueno/chroma_photos/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-down" /></svg><span data-es="Descargar CHROMA">Get CHROMA</span></a></li>
-                        <li><a class="btn" href="https://github.com/abugueno/chroma_photos"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-es="Código">Source</span></a></li>
-                        <li><a class="btn" href="https://github.com/abugueno/chroma_photos/blob/main/docs/PRIVACIDAD.md"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span data-es="Privacidad">Privacy</span></a></li>
-                    </ul>
-                </div>
-                <div class="art">
-                    <img loading="lazy" class="phone" src="img/chroma-phone.webp" width="540" height="960" alt="CHROMA's effects screen with a film strip and an instant photo" data-es-alt="Pantalla de efectos de CHROMA con una tira de película y una instantánea">
-                    <img loading="lazy" class="phone back" src="img/chroma-phone-2.webp" width="540" height="960" alt="CHROMA suggesting layouts" data-es-alt="CHROMA proponiendo composiciones">
-                </div>
+                </article>
+                <article class="card app chroma" id="chroma">
+                    <div class="art">
+                        <img loading="lazy" class="phone" src="img/chroma-phone.webp" width="540" height="960" alt="CHROMA's effects screen with a film strip and an instant photo" data-es-alt="Pantalla de efectos de CHROMA con una tira de película y una instantánea">
+                        <img loading="lazy" class="phone back" src="img/chroma-phone-2.webp" width="540" height="960" alt="CHROMA suggesting layouts" data-es-alt="CHROMA proponiendo composiciones">
+                    </div>
+                    <div class="text">
+                        <div class="name">
+                            <img loading="lazy" src="img/chroma-icon.webp" width="128" height="128" alt="">
+                            <div>
+                                <h3>CHROMA Photos</h3>
+                                <p class="on" data-es="Android">Android, in Spanish</p>
+                            </div>
+                        </div>
+                        <p class="tagline" data-es="Carruseles de fotos que fluyen de una página a otra.">Photo carousels that flow from page to page.</p>
+                        <p data-es="Recibe una composición completa con tus fotos o diseña cada página con collages, tiras de película y filtros.">Get a finished layout from your photos, or design each page yourself with collages, film strips and filters.</p>
+                        <p class="note" data-es="Para Android 8 o posterior. Funciona sin acceso a Internet: tus fotos se quedan en tu teléfono.">For Android 8 or later. It has no internet access, so your photos stay on your phone.</p>
+                        <ul class="links">
+                            <li><a class="btn main" href="https://github.com/abugueno/chroma_photos/releases/latest"><svg class="icon" aria-hidden="true"><use href="#i-down" /></svg><span data-es="Descargar CHROMA">Get CHROMA</span></a></li>
+                            <li><a class="btn" href="https://github.com/abugueno/chroma_photos"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-es="Código">Source</span></a></li>
+                            <li><a class="btn" href="https://github.com/abugueno/chroma_photos/blob/main/docs/PRIVACIDAD.md"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg><span data-es="Privacidad">Privacy</span></a></li>
+                        </ul>
+                    </div>
+                </article>
             </div>
         </section>
 
         <section class="wrap about">
             <h2 data-es="Quiénes somos">Who we are</h2>
-            <ul>
-                <li class="person p">
-                    <div>
-                        <h3>Pablo</h3>
-                        <p data-es="Hace Dotlab en Alemania.">Makes Dotlab in Germany.</p>
-                    </div>
-                    <a class="btn" href="https://github.com/MiNombreEsPablo"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>MiNombreEsPablo</span></a>
-                </li>
-                <li class="person a">
+            <div class="cards">
+                <article class="card person">
+                    <svg class="bug orange" aria-hidden="true"><use href="#i-bug" /></svg>
                     <div>
                         <h3>Álvaro</h3>
-                        <p data-es="Hace CHROMA en Chile.">Makes CHROMA in Chile.</p>
+                        <ul class="links">
+                            <li><a class="btn" href="https://github.com/abugueno" aria-label="GitHub: Álvaro"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span></a></li>
+                            <li><a class="btn" href="https://www.linkedin.com/in/alvarobugueno" aria-label="LinkedIn: Álvaro"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg><span>LinkedIn</span></a></li>
+                        </ul>
                     </div>
-                    <a class="btn" href="https://github.com/abugueno"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>abugueno</span></a>
-                </li>
-            </ul>
+                </article>
+                <article class="card person">
+                    <svg class="bug blue" aria-hidden="true"><use href="#i-bug" /></svg>
+                    <div>
+                        <h3>Pablo</h3>
+                        <ul class="links">
+                            <li><a class="btn" href="https://github.com/MiNombreEsPablo" aria-label="GitHub: Pablo"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span>GitHub</span></a></li>
+                            <li><a class="btn" href="https://www.linkedin.com/in/pablobugueno" aria-label="LinkedIn: Pablo"><svg class="icon" aria-hidden="true"><use href="#i-linkedin" /></svg><span>LinkedIn</span></a></li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
         </section>
 
         <!-- IMPRESSUM: fill in the postal address, then remove `hidden` here and on the footer link. -->
@@ -246,10 +252,10 @@
             <div class="hello">
                 <h2 data-es="¿Hablamos?">Say hello</h2>
                 <p data-es="Preguntas, ideas y errores, todo sirve.">Questions, ideas and bugs are all welcome.</p>
-                <a class="btn main" href="mailto:studio@bugueno.co"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>studio@bugueno.co</span></a>
+                <a class="btn" href="mailto:studio@bugueno.co"><svg class="icon" aria-hidden="true"><use href="#i-mail" /></svg><span>studio@bugueno.co</span></a>
             </div>
             <div class="base">
-                <a class="brand" href="#top"><svg class="icon" aria-hidden="true"><use href="#i-studio" /></svg><span>Untitled Studio</span></a>
+                <a class="brand" href="#top"><svg class="bug" aria-hidden="true"><use href="#i-bug" /></svg><span>Bug Brothers</span></a>
                 <a class="btn" href="#impressum" hidden>Impressum</a>
                 <a class="btn" href="../"><svg class="icon" aria-hidden="true"><use href="#i-open" /></svg><span data-es="bugueno.co">bugueno.co</span></a>
                 <a class="btn" href="https://github.com/MiNombreEsPablo/bugueno.co"><svg class="icon" aria-hidden="true"><use href="#i-github" /></svg><span data-es="Código de la página">Page source</span></a>
@@ -260,24 +266,20 @@
     <script>
         // The page is written in English; the Spanish text sits beside it in data-es (and data-es-alt for pictures).
         const root = document.documentElement;
-        const themeButton = document.getElementById('theme');
         const langButton = document.getElementById('lang');
         const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { } };
         const texts = [...document.querySelectorAll('[data-es]')].map((el) => ({ el, en: el.textContent, es: el.dataset.es }));
         const alts = [...document.querySelectorAll('[data-es-alt]')].map((el) => ({ el, en: el.alt, es: el.dataset.esAlt }));
 
         function show() {
-            const es = root.lang === 'es', dark = root.dataset.theme === 'dark';
+            const es = root.lang === 'es';
             for (const t of texts) t.el.textContent = es ? t.es : t.en;
             for (const a of alts) a.el.alt = es ? a.es : a.en;
             langButton.textContent = es ? 'EN' : 'ES';
             langButton.setAttribute('aria-label', es ? 'EN: switch to English' : 'ES: cambiar a español');
             langButton.lang = es ? 'en' : 'es';
-            themeButton.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#i-' + (dark ? 'moon' : 'sun') + '" /></svg>';
-            themeButton.setAttribute('aria-label', es ? (dark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro') : (dark ? 'Switch to light theme' : 'Switch to dark theme'));
         }
         langButton.addEventListener('click', () => { root.lang = root.lang === 'es' ? 'en' : 'es'; save('lang', root.lang); show(); });
-        themeButton.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark'; save('theme', root.dataset.theme); show(); });
         show();
     </script>
 </body>
