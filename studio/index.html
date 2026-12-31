@@ -190,8 +190,8 @@
                 </article>
                 <article class="card app chroma" id="chroma">
                     <div class="art">
-                        <img loading="lazy" class="phone" src="img/chroma-phone.webp" width="540" height="960" alt="CHROMA's effects screen with a film strip and an instant photo" data-es-alt="Pantalla de efectos de CHROMA con una tira de película y una instantánea">
-                        <img loading="lazy" class="phone back" src="img/chroma-phone-2.webp" width="540" height="960" alt="CHROMA suggesting layouts" data-es-alt="CHROMA proponiendo composiciones">
+                        <img loading="lazy" class="phone" src="img/chroma-phone.webp" data-es-src="img/chroma-phone-es.webp" width="540" height="960" alt="CHROMA's effects screen with a film strip and an instant photo" data-es-alt="Pantalla de efectos de CHROMA con una tira de película y una instantánea">
+                        <img loading="lazy" class="phone back" src="img/chroma-phone-2.webp" data-es-src="img/chroma-phone-2-es.webp" width="540" height="960" alt="CHROMA suggesting layouts" data-es-alt="CHROMA proponiendo composiciones">
                     </div>
                     <div class="text">
                         <div class="name">
@@ -266,17 +266,19 @@
     </footer>
 
     <script>
-        // The page is written in English; the Spanish text sits beside it in data-es (and data-es-alt for pictures).
+        // The page is written in English; the Spanish text sits beside it in data-es (and data-es-alt and data-es-src for pictures).
         const root = document.documentElement;
         const langButton = document.getElementById('lang');
         const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) { } };
         const texts = [...document.querySelectorAll('[data-es]')].map((el) => ({ el, en: el.textContent, es: el.dataset.es }));
         const alts = [...document.querySelectorAll('[data-es-alt]')].map((el) => ({ el, en: el.alt, es: el.dataset.esAlt }));
+        const pictures = [...document.querySelectorAll('[data-es-src]')].map((el) => ({ el, en: el.getAttribute('src'), es: el.dataset.esSrc }));
 
         function show() {
             const es = root.lang === 'es';
             for (const t of texts) t.el.textContent = es ? t.es : t.en;
             for (const a of alts) a.el.alt = es ? a.es : a.en;
+            for (const p of pictures) p.el.src = es ? p.es : p.en;
             langButton.textContent = es ? 'EN' : 'ES';
             langButton.setAttribute('aria-label', es ? 'EN: switch to English' : 'ES: cambiar a español');
             langButton.lang = es ? 'en' : 'es';
